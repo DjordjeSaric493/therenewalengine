@@ -1,0 +1,10 @@
+type: server
+
+client_package_path: ../the_renewal_engine_client
+server_test_tools_path: test/integration/test_tools
+
+
+# DODAJ AUTH MODUL DA BI MOGO U MAIN.DART DA KORISTIM AUTH FUNKCIJE:
+modules:
+  serverpod_auth:
+    nickname: auth

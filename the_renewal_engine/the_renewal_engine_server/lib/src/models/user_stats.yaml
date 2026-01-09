@@ -1,0 +1,15 @@
+class: UserStats
+table: user_stats
+fields:
+  userInfoId: int
+  spiritual: int
+  physical: int
+  mental: int
+  social: int
+  lastNote: String?
+  lastUpdated: DateTime
+indexes:
+  #  osigurava da jedan korisnik (userInfoId) može imati samo jedan red u ovoj tabeli
+  user_stats_user_id_idx:
+    fields: userInfoId
+    unique: true

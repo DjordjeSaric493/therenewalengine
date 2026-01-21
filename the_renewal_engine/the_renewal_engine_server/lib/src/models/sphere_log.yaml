@@ -1,0 +1,9 @@
+class: SphereLog
+table: sphere_log
+fields:
+  userId: int
+  timestamp: DateTime
+  physical: double
+  mental: double
+  spiritual: double
+  social: double

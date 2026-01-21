@@ -27,10 +27,10 @@ abstract class UserStats implements _i1.SerializableModel {
   factory UserStats({
     int? id,
     required int userInfoId,
-    required int spiritual,
-    required int physical,
-    required int mental,
-    required int social,
+    required double spiritual,
+    required double physical,
+    required double mental,
+    required double social,
     String? lastNote,
     required DateTime lastUpdated,
   }) = _UserStatsImpl;
@@ -39,10 +39,10 @@ abstract class UserStats implements _i1.SerializableModel {
     return UserStats(
       id: jsonSerialization['id'] as int?,
       userInfoId: jsonSerialization['userInfoId'] as int,
-      spiritual: jsonSerialization['spiritual'] as int,
-      physical: jsonSerialization['physical'] as int,
-      mental: jsonSerialization['mental'] as int,
-      social: jsonSerialization['social'] as int,
+      spiritual: (jsonSerialization['spiritual'] as num).toDouble(),
+      physical: (jsonSerialization['physical'] as num).toDouble(),
+      mental: (jsonSerialization['mental'] as num).toDouble(),
+      social: (jsonSerialization['social'] as num).toDouble(),
       lastNote: jsonSerialization['lastNote'] as String?,
       lastUpdated: _i1.DateTimeJsonExtension.fromJson(
         jsonSerialization['lastUpdated'],
@@ -57,13 +57,13 @@ abstract class UserStats implements _i1.SerializableModel {
 
   int userInfoId;
 
-  int spiritual;
+  double spiritual;
 
-  int physical;
+  double physical;
 
-  int mental;
+  double mental;
 
-  int social;
+  double social;
 
   String? lastNote;
 
@@ -75,10 +75,10 @@ abstract class UserStats implements _i1.SerializableModel {
   UserStats copyWith({
     int? id,
     int? userInfoId,
-    int? spiritual,
-    int? physical,
-    int? mental,
-    int? social,
+    double? spiritual,
+    double? physical,
+    double? mental,
+    double? social,
     String? lastNote,
     DateTime? lastUpdated,
   });
@@ -109,10 +109,10 @@ class _UserStatsImpl extends UserStats {
   _UserStatsImpl({
     int? id,
     required int userInfoId,
-    required int spiritual,
-    required int physical,
-    required int mental,
-    required int social,
+    required double spiritual,
+    required double physical,
+    required double mental,
+    required double social,
     String? lastNote,
     required DateTime lastUpdated,
   }) : super._(
@@ -133,10 +133,10 @@ class _UserStatsImpl extends UserStats {
   UserStats copyWith({
     Object? id = _Undefined,
     int? userInfoId,
-    int? spiritual,
-    int? physical,
-    int? mental,
-    int? social,
+    double? spiritual,
+    double? physical,
+    double? mental,
+    double? social,
     Object? lastNote = _Undefined,
     DateTime? lastUpdated,
   }) {

@@ -2,10 +2,10 @@ class: UserStats
 table: user_stats
 fields:
   userInfoId: int
-  spiritual: int
-  physical: int
-  mental: int
-  social: int
+  spiritual: double
+  physical: double
+  mental: double
+  social: double
   lastNote: String?
   lastUpdated: DateTime
 indexes:

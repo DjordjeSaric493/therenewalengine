@@ -13,12 +13,17 @@
 import 'package:serverpod/serverpod.dart' as _i1;
 import '../auth/email_idp_endpoint.dart' as _i2;
 import '../auth/jwt_refresh_endpoint.dart' as _i3;
-import '../greetings/greeting_endpoint.dart' as _i4;
+import '../endpoints/butler_endpoint.dart' as _i4;
+import '../endpoints/sphere_log_endpoint.dart' as _i5;
+import '../endpoints/userstat_endpoint.dart' as _i6;
+import '../greetings/greeting_endpoint.dart' as _i7;
+import 'package:the_renewal_engine_server/src/generated/user_stats.dart' as _i8;
+import 'package:the_renewal_engine_server/src/generated/sphere_log.dart' as _i9;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
-    as _i5;
-import 'package:serverpod_auth_server/serverpod_auth_server.dart' as _i6;
+    as _i10;
+import 'package:serverpod_auth_server/serverpod_auth_server.dart' as _i11;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
-    as _i7;
+    as _i12;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -36,7 +41,25 @@ class Endpoints extends _i1.EndpointDispatch {
           'jwtRefresh',
           null,
         ),
-      'greeting': _i4.GreetingEndpoint()
+      'butler': _i4.ButlerEndpoint()
+        ..initialize(
+          server,
+          'butler',
+          null,
+        ),
+      'sphereLog': _i5.SphereLogEndpoint()
+        ..initialize(
+          server,
+          'sphereLog',
+          null,
+        ),
+      'userstat': _i6.UserstatEndpoint()
+        ..initialize(
+          server,
+          'userstat',
+          null,
+        ),
+      'greeting': _i7.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -237,6 +260,125 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['butler'] = _i1.EndpointConnector(
+      name: 'butler',
+      endpoint: endpoints['butler']!,
+      methodConnectors: {
+        'getButlerAdvice': _i1.MethodConnector(
+          name: 'getButlerAdvice',
+          params: {
+            'stats': _i1.ParameterDescription(
+              name: 'stats',
+              type: _i1.getType<_i8.UserStats>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['butler'] as _i4.ButlerEndpoint).getButlerAdvice(
+                    session,
+                    params['stats'],
+                  ),
+        ),
+      },
+    );
+    connectors['sphereLog'] = _i1.EndpointConnector(
+      name: 'sphereLog',
+      endpoint: endpoints['sphereLog']!,
+      methodConnectors: {
+        'logSpheres': _i1.MethodConnector(
+          name: 'logSpheres',
+          params: {
+            'log': _i1.ParameterDescription(
+              name: 'log',
+              type: _i1.getType<_i9.SphereLog>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['sphereLog'] as _i5.SphereLogEndpoint).logSpheres(
+                    session,
+                    params['log'],
+                  ),
+        ),
+        'getSphereLogs': _i1.MethodConnector(
+          name: 'getSphereLogs',
+          params: {
+            'from': _i1.ParameterDescription(
+              name: 'from',
+              type: _i1.getType<DateTime>(),
+              nullable: false,
+            ),
+            'to': _i1.ParameterDescription(
+              name: 'to',
+              type: _i1.getType<DateTime>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['sphereLog'] as _i5.SphereLogEndpoint)
+                  .getSphereLogs(
+                    session,
+                    params['from'],
+                    params['to'],
+                  ),
+        ),
+      },
+    );
+    connectors['userstat'] = _i1.EndpointConnector(
+      name: 'userstat',
+      endpoint: endpoints['userstat']!,
+      methodConnectors: {
+        'saveStats': _i1.MethodConnector(
+          name: 'saveStats',
+          params: {
+            'stats': _i1.ParameterDescription(
+              name: 'stats',
+              type: _i1.getType<_i8.UserStats>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['userstat'] as _i6.UserstatEndpoint).saveStats(
+                    session,
+                    params['stats'],
+                  ),
+        ),
+        'getMyStats': _i1.MethodConnector(
+          name: 'getMyStats',
+          params: {
+            'userInfoId': _i1.ParameterDescription(
+              name: 'userInfoId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['userstat'] as _i6.UserstatEndpoint).getMyStats(
+                    session,
+                    params['userInfoId'],
+                  ),
+        ),
+      },
+    );
     connectors['greeting'] = _i1.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -254,17 +396,17 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i4.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i7.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i5.Endpoints()
+    modules['serverpod_auth_idp'] = _i10.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth'] = _i6.Endpoints()..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i7.Endpoints()
+    modules['serverpod_auth'] = _i11.Endpoints()..initializeEndpoints(server);
+    modules['serverpod_auth_core'] = _i12.Endpoints()
       ..initializeEndpoints(server);
   }
 }

@@ -8,5 +8,13 @@ emailIdp:
   - finishPasswordReset:
 jwtRefresh:
   - refreshAccessToken:
+butler:
+  - getButlerAdvice:
+sphereLog:
+  - logSpheres:
+  - getSphereLogs:
+userstat:
+  - saveStats:
+  - getMyStats:
 greeting:
   - hello:

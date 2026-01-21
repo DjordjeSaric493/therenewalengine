@@ -18,8 +18,16 @@ import 'package:serverpod_auth_server/serverpod_auth_server.dart' as _i4;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i5;
 import 'greetings/greeting.dart' as _i6;
-import 'user_stats.dart' as _i7;
+import 'journal_entry.dart' as _i7;
+import 'renewal_activity.dart' as _i8;
+import 'sphere_log.dart' as _i9;
+import 'user_stats.dart' as _i10;
+import 'package:the_renewal_engine_server/src/generated/sphere_log.dart'
+    as _i11;
 export 'greetings/greeting.dart';
+export 'journal_entry.dart';
+export 'renewal_activity.dart';
+export 'sphere_log.dart';
 export 'user_stats.dart';
 
 class Protocol extends _i1.SerializationManagerServer {
@@ -30,6 +38,198 @@ class Protocol extends _i1.SerializationManagerServer {
   static final Protocol _instance = Protocol._();
 
   static final List<_i2.TableDefinition> targetTableDefinitions = [
+    _i2.TableDefinition(
+      name: 'journal_entry',
+      dartName: 'JournalEntry',
+      schema: 'public',
+      module: 'the_renewal_engine',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'journal_entry_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'timestamp',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'content',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'moodScore',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: true,
+          dartType: 'double?',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'journal_entry_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'renewal_activity',
+      dartName: 'RenewalActivity',
+      schema: 'public',
+      module: 'the_renewal_engine',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'renewal_activity_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userInfoId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'type',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'sphere',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'description',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'impact',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'timestamp',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'renewal_activity_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'sphere_log',
+      dartName: 'SphereLog',
+      schema: 'public',
+      module: 'the_renewal_engine',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'sphere_log_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'timestamp',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'physical',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'mental',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'spiritual',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'social',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'sphere_log_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
     _i2.TableDefinition(
       name: 'user_stats',
       dartName: 'UserStats',
@@ -51,27 +251,27 @@ class Protocol extends _i1.SerializationManagerServer {
         ),
         _i2.ColumnDefinition(
           name: 'spiritual',
-          columnType: _i2.ColumnType.bigint,
+          columnType: _i2.ColumnType.doublePrecision,
           isNullable: false,
-          dartType: 'int',
+          dartType: 'double',
         ),
         _i2.ColumnDefinition(
           name: 'physical',
-          columnType: _i2.ColumnType.bigint,
+          columnType: _i2.ColumnType.doublePrecision,
           isNullable: false,
-          dartType: 'int',
+          dartType: 'double',
         ),
         _i2.ColumnDefinition(
           name: 'mental',
-          columnType: _i2.ColumnType.bigint,
+          columnType: _i2.ColumnType.doublePrecision,
           isNullable: false,
-          dartType: 'int',
+          dartType: 'double',
         ),
         _i2.ColumnDefinition(
           name: 'social',
-          columnType: _i2.ColumnType.bigint,
+          columnType: _i2.ColumnType.doublePrecision,
           isNullable: false,
-          dartType: 'int',
+          dartType: 'double',
         ),
         _i2.ColumnDefinition(
           name: 'lastNote',
@@ -153,14 +353,36 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i6.Greeting) {
       return _i6.Greeting.fromJson(data) as T;
     }
-    if (t == _i7.UserStats) {
-      return _i7.UserStats.fromJson(data) as T;
+    if (t == _i7.JournalEntry) {
+      return _i7.JournalEntry.fromJson(data) as T;
+    }
+    if (t == _i8.RenewalActivity) {
+      return _i8.RenewalActivity.fromJson(data) as T;
+    }
+    if (t == _i9.SphereLog) {
+      return _i9.SphereLog.fromJson(data) as T;
+    }
+    if (t == _i10.UserStats) {
+      return _i10.UserStats.fromJson(data) as T;
     }
     if (t == _i1.getType<_i6.Greeting?>()) {
       return (data != null ? _i6.Greeting.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i7.UserStats?>()) {
-      return (data != null ? _i7.UserStats.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i7.JournalEntry?>()) {
+      return (data != null ? _i7.JournalEntry.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i8.RenewalActivity?>()) {
+      return (data != null ? _i8.RenewalActivity.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i9.SphereLog?>()) {
+      return (data != null ? _i9.SphereLog.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i10.UserStats?>()) {
+      return (data != null ? _i10.UserStats.fromJson(data) : null) as T;
+    }
+    if (t == List<_i11.SphereLog>) {
+      return (data as List).map((e) => deserialize<_i11.SphereLog>(e)).toList()
+          as T;
     }
     try {
       return _i3.Protocol().deserialize<T>(data, t);
@@ -180,7 +402,10 @@ class Protocol extends _i1.SerializationManagerServer {
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _i6.Greeting => 'Greeting',
-      _i7.UserStats => 'UserStats',
+      _i7.JournalEntry => 'JournalEntry',
+      _i8.RenewalActivity => 'RenewalActivity',
+      _i9.SphereLog => 'SphereLog',
+      _i10.UserStats => 'UserStats',
       _ => null,
     };
   }
@@ -200,7 +425,13 @@ class Protocol extends _i1.SerializationManagerServer {
     switch (data) {
       case _i6.Greeting():
         return 'Greeting';
-      case _i7.UserStats():
+      case _i7.JournalEntry():
+        return 'JournalEntry';
+      case _i8.RenewalActivity():
+        return 'RenewalActivity';
+      case _i9.SphereLog():
+        return 'SphereLog';
+      case _i10.UserStats():
         return 'UserStats';
     }
     className = _i2.Protocol().getClassNameForObject(data);
@@ -231,8 +462,17 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName == 'Greeting') {
       return deserialize<_i6.Greeting>(data['data']);
     }
+    if (dataClassName == 'JournalEntry') {
+      return deserialize<_i7.JournalEntry>(data['data']);
+    }
+    if (dataClassName == 'RenewalActivity') {
+      return deserialize<_i8.RenewalActivity>(data['data']);
+    }
+    if (dataClassName == 'SphereLog') {
+      return deserialize<_i9.SphereLog>(data['data']);
+    }
     if (dataClassName == 'UserStats') {
-      return deserialize<_i7.UserStats>(data['data']);
+      return deserialize<_i10.UserStats>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
@@ -280,8 +520,14 @@ class Protocol extends _i1.SerializationManagerServer {
       }
     }
     switch (t) {
-      case _i7.UserStats:
-        return _i7.UserStats.t;
+      case _i7.JournalEntry:
+        return _i7.JournalEntry.t;
+      case _i8.RenewalActivity:
+        return _i8.RenewalActivity.t;
+      case _i9.SphereLog:
+        return _i9.SphereLog.t;
+      case _i10.UserStats:
+        return _i10.UserStats.t;
     }
     return null;
   }

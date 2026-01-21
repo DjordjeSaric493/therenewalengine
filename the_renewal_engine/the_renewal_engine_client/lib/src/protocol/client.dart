@@ -16,10 +16,12 @@ import 'package:serverpod_client/serverpod_client.dart' as _i2;
 import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
     as _i4;
+import 'package:the_renewal_engine_client/src/protocol/user_stats.dart' as _i5;
+import 'package:the_renewal_engine_client/src/protocol/sphere_log.dart' as _i6;
 import 'package:the_renewal_engine_client/src/protocol/greetings/greeting.dart'
-    as _i5;
-import 'package:serverpod_auth_client/serverpod_auth_client.dart' as _i6;
-import 'protocol.dart' as _i7;
+    as _i7;
+import 'package:serverpod_auth_client/serverpod_auth_client.dart' as _i8;
+import 'protocol.dart' as _i9;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
@@ -235,6 +237,70 @@ class EndpointJwtRefresh extends _i4.EndpointRefreshJwtTokens {
   );
 }
 
+/// {@category Endpoint}
+class EndpointButler extends _i2.EndpointRef {
+  EndpointButler(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'butler';
+
+  _i3.Future<String> getButlerAdvice(_i5.UserStats stats) =>
+      caller.callServerEndpoint<String>(
+        'butler',
+        'getButlerAdvice',
+        {'stats': stats},
+      );
+}
+
+/// {@category Endpoint}
+class EndpointSphereLog extends _i2.EndpointRef {
+  EndpointSphereLog(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'sphereLog';
+
+  _i3.Future<void> logSpheres(_i6.SphereLog log) =>
+      caller.callServerEndpoint<void>(
+        'sphereLog',
+        'logSpheres',
+        {'log': log},
+      );
+
+  _i3.Future<List<_i6.SphereLog>> getSphereLogs(
+    DateTime from,
+    DateTime to,
+  ) => caller.callServerEndpoint<List<_i6.SphereLog>>(
+    'sphereLog',
+    'getSphereLogs',
+    {
+      'from': from,
+      'to': to,
+    },
+  );
+}
+
+/// {@category Endpoint}
+class EndpointUserstat extends _i2.EndpointRef {
+  EndpointUserstat(_i2.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'userstat';
+
+  _i3.Future<void> saveStats(_i5.UserStats stats) =>
+      caller.callServerEndpoint<void>(
+        'userstat',
+        'saveStats',
+        {'stats': stats},
+      );
+
+  _i3.Future<_i5.UserStats?> getMyStats(int userInfoId) =>
+      caller.callServerEndpoint<_i5.UserStats?>(
+        'userstat',
+        'getMyStats',
+        {'userInfoId': userInfoId},
+      );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -245,8 +311,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i5.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i5.Greeting>(
+  _i3.Future<_i7.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i7.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -256,13 +322,13 @@ class EndpointGreeting extends _i2.EndpointRef {
 class Modules {
   Modules(Client client) {
     serverpod_auth_idp = _i1.Caller(client);
-    auth = _i6.Caller(client);
+    auth = _i8.Caller(client);
     serverpod_auth_core = _i4.Caller(client);
   }
 
   late final _i1.Caller serverpod_auth_idp;
 
-  late final _i6.Caller auth;
+  late final _i8.Caller auth;
 
   late final _i4.Caller serverpod_auth_core;
 }
@@ -287,7 +353,7 @@ class Client extends _i2.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i7.Protocol(),
+         _i9.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -298,6 +364,9 @@ class Client extends _i2.ServerpodClientShared {
        ) {
     emailIdp = EndpointEmailIdp(this);
     jwtRefresh = EndpointJwtRefresh(this);
+    butler = EndpointButler(this);
+    sphereLog = EndpointSphereLog(this);
+    userstat = EndpointUserstat(this);
     greeting = EndpointGreeting(this);
     modules = Modules(this);
   }
@@ -305,6 +374,12 @@ class Client extends _i2.ServerpodClientShared {
   late final EndpointEmailIdp emailIdp;
 
   late final EndpointJwtRefresh jwtRefresh;
+
+  late final EndpointButler butler;
+
+  late final EndpointSphereLog sphereLog;
+
+  late final EndpointUserstat userstat;
 
   late final EndpointGreeting greeting;
 
@@ -314,6 +389,9 @@ class Client extends _i2.ServerpodClientShared {
   Map<String, _i2.EndpointRef> get endpointRefLookup => {
     'emailIdp': emailIdp,
     'jwtRefresh': jwtRefresh,
+    'butler': butler,
+    'sphereLog': sphereLog,
+    'userstat': userstat,
     'greeting': greeting,
   };
 

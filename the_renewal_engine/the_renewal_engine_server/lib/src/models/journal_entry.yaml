@@ -1,0 +1,7 @@
+class: JournalEntry
+table: journal_entry
+fields:
+  userId: int
+  timestamp: DateTime
+  content: String
+  moodScore: double?

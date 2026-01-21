@@ -1,0 +1,9 @@
+class: RenewalActivity
+table: renewal_activity
+fields:
+  userInfoId: int
+  type: String
+  sphere: String
+  description: String
+  impact: double
+  timestamp: DateTime

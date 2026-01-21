@@ -28,10 +28,10 @@ abstract class UserStats
   factory UserStats({
     int? id,
     required int userInfoId,
-    required int spiritual,
-    required int physical,
-    required int mental,
-    required int social,
+    required double spiritual,
+    required double physical,
+    required double mental,
+    required double social,
     String? lastNote,
     required DateTime lastUpdated,
   }) = _UserStatsImpl;
@@ -40,10 +40,10 @@ abstract class UserStats
     return UserStats(
       id: jsonSerialization['id'] as int?,
       userInfoId: jsonSerialization['userInfoId'] as int,
-      spiritual: jsonSerialization['spiritual'] as int,
-      physical: jsonSerialization['physical'] as int,
-      mental: jsonSerialization['mental'] as int,
-      social: jsonSerialization['social'] as int,
+      spiritual: (jsonSerialization['spiritual'] as num).toDouble(),
+      physical: (jsonSerialization['physical'] as num).toDouble(),
+      mental: (jsonSerialization['mental'] as num).toDouble(),
+      social: (jsonSerialization['social'] as num).toDouble(),
       lastNote: jsonSerialization['lastNote'] as String?,
       lastUpdated: _i1.DateTimeJsonExtension.fromJson(
         jsonSerialization['lastUpdated'],
@@ -60,13 +60,13 @@ abstract class UserStats
 
   int userInfoId;
 
-  int spiritual;
+  double spiritual;
 
-  int physical;
+  double physical;
 
-  int mental;
+  double mental;
 
-  int social;
+  double social;
 
   String? lastNote;
 
@@ -81,10 +81,10 @@ abstract class UserStats
   UserStats copyWith({
     int? id,
     int? userInfoId,
-    int? spiritual,
-    int? physical,
-    int? mental,
-    int? social,
+    double? spiritual,
+    double? physical,
+    double? mental,
+    double? social,
     String? lastNote,
     DateTime? lastUpdated,
   });
@@ -154,10 +154,10 @@ class _UserStatsImpl extends UserStats {
   _UserStatsImpl({
     int? id,
     required int userInfoId,
-    required int spiritual,
-    required int physical,
-    required int mental,
-    required int social,
+    required double spiritual,
+    required double physical,
+    required double mental,
+    required double social,
     String? lastNote,
     required DateTime lastUpdated,
   }) : super._(
@@ -178,10 +178,10 @@ class _UserStatsImpl extends UserStats {
   UserStats copyWith({
     Object? id = _Undefined,
     int? userInfoId,
-    int? spiritual,
-    int? physical,
-    int? mental,
-    int? social,
+    double? spiritual,
+    double? physical,
+    double? mental,
+    double? social,
     Object? lastNote = _Undefined,
     DateTime? lastUpdated,
   }) {
@@ -206,22 +206,22 @@ class UserStatsUpdateTable extends _i1.UpdateTable<UserStatsTable> {
     value,
   );
 
-  _i1.ColumnValue<int, int> spiritual(int value) => _i1.ColumnValue(
+  _i1.ColumnValue<double, double> spiritual(double value) => _i1.ColumnValue(
     table.spiritual,
     value,
   );
 
-  _i1.ColumnValue<int, int> physical(int value) => _i1.ColumnValue(
+  _i1.ColumnValue<double, double> physical(double value) => _i1.ColumnValue(
     table.physical,
     value,
   );
 
-  _i1.ColumnValue<int, int> mental(int value) => _i1.ColumnValue(
+  _i1.ColumnValue<double, double> mental(double value) => _i1.ColumnValue(
     table.mental,
     value,
   );
 
-  _i1.ColumnValue<int, int> social(int value) => _i1.ColumnValue(
+  _i1.ColumnValue<double, double> social(double value) => _i1.ColumnValue(
     table.social,
     value,
   );
@@ -245,19 +245,19 @@ class UserStatsTable extends _i1.Table<int?> {
       'userInfoId',
       this,
     );
-    spiritual = _i1.ColumnInt(
+    spiritual = _i1.ColumnDouble(
       'spiritual',
       this,
     );
-    physical = _i1.ColumnInt(
+    physical = _i1.ColumnDouble(
       'physical',
       this,
     );
-    mental = _i1.ColumnInt(
+    mental = _i1.ColumnDouble(
       'mental',
       this,
     );
-    social = _i1.ColumnInt(
+    social = _i1.ColumnDouble(
       'social',
       this,
     );
@@ -275,13 +275,13 @@ class UserStatsTable extends _i1.Table<int?> {
 
   late final _i1.ColumnInt userInfoId;
 
-  late final _i1.ColumnInt spiritual;
+  late final _i1.ColumnDouble spiritual;
 
-  late final _i1.ColumnInt physical;
+  late final _i1.ColumnDouble physical;
 
-  late final _i1.ColumnInt mental;
+  late final _i1.ColumnDouble mental;
 
-  late final _i1.ColumnInt social;
+  late final _i1.ColumnDouble social;
 
   late final _i1.ColumnString lastNote;
 

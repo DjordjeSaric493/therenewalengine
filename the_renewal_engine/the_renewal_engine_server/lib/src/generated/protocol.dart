@@ -22,8 +22,12 @@ import 'journal_entry.dart' as _i7;
 import 'renewal_activity.dart' as _i8;
 import 'sphere_log.dart' as _i9;
 import 'user_stats.dart' as _i10;
-import 'package:the_renewal_engine_server/src/generated/sphere_log.dart'
+import 'package:the_renewal_engine_server/src/generated/journal_entry.dart'
     as _i11;
+import 'package:the_renewal_engine_server/src/generated/renewal_activity.dart'
+    as _i12;
+import 'package:the_renewal_engine_server/src/generated/sphere_log.dart'
+    as _i13;
 export 'greetings/greeting.dart';
 export 'journal_entry.dart';
 export 'renewal_activity.dart';
@@ -142,6 +146,18 @@ class Protocol extends _i1.SerializationManagerServer {
           columnType: _i2.ColumnType.timestampWithoutTimeZone,
           isNullable: false,
           dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isCompleted',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _i2.ColumnDefinition(
+          name: 'scheduledFor',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
         ),
       ],
       foreignKeys: [],
@@ -380,8 +396,20 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i1.getType<_i10.UserStats?>()) {
       return (data != null ? _i10.UserStats.fromJson(data) : null) as T;
     }
-    if (t == List<_i11.SphereLog>) {
-      return (data as List).map((e) => deserialize<_i11.SphereLog>(e)).toList()
+    if (t == List<_i11.JournalEntry>) {
+      return (data as List)
+              .map((e) => deserialize<_i11.JournalEntry>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i12.RenewalActivity>) {
+      return (data as List)
+              .map((e) => deserialize<_i12.RenewalActivity>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i13.SphereLog>) {
+      return (data as List).map((e) => deserialize<_i13.SphereLog>(e)).toList()
           as T;
     }
     try {

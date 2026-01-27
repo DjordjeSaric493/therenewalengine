@@ -14,16 +14,22 @@ import 'package:serverpod/serverpod.dart' as _i1;
 import '../auth/email_idp_endpoint.dart' as _i2;
 import '../auth/jwt_refresh_endpoint.dart' as _i3;
 import '../endpoints/butler_endpoint.dart' as _i4;
-import '../endpoints/sphere_log_endpoint.dart' as _i5;
-import '../endpoints/userstat_endpoint.dart' as _i6;
-import '../greetings/greeting_endpoint.dart' as _i7;
-import 'package:the_renewal_engine_server/src/generated/user_stats.dart' as _i8;
-import 'package:the_renewal_engine_server/src/generated/sphere_log.dart' as _i9;
-import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+import '../endpoints/journal_endpoint.dart' as _i5;
+import '../endpoints/renewal_activity_endpoint.dart' as _i6;
+import '../endpoints/sphere_log_endpoint.dart' as _i7;
+import '../endpoints/userstat_endpoint.dart' as _i8;
+import '../greetings/greeting_endpoint.dart' as _i9;
+import 'package:the_renewal_engine_server/src/generated/user_stats.dart'
     as _i10;
-import 'package:serverpod_auth_server/serverpod_auth_server.dart' as _i11;
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+import 'package:the_renewal_engine_server/src/generated/renewal_activity.dart'
+    as _i11;
+import 'package:the_renewal_engine_server/src/generated/sphere_log.dart'
     as _i12;
+import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
+    as _i13;
+import 'package:serverpod_auth_server/serverpod_auth_server.dart' as _i14;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _i15;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -47,19 +53,31 @@ class Endpoints extends _i1.EndpointDispatch {
           'butler',
           null,
         ),
-      'sphereLog': _i5.SphereLogEndpoint()
+      'journal': _i5.JournalEndpoint()
+        ..initialize(
+          server,
+          'journal',
+          null,
+        ),
+      'renewalActivity': _i6.RenewalActivityEndpoint()
+        ..initialize(
+          server,
+          'renewalActivity',
+          null,
+        ),
+      'sphereLog': _i7.SphereLogEndpoint()
         ..initialize(
           server,
           'sphereLog',
           null,
         ),
-      'userstat': _i6.UserstatEndpoint()
+      'userstat': _i8.UserstatEndpoint()
         ..initialize(
           server,
           'userstat',
           null,
         ),
-      'greeting': _i7.GreetingEndpoint()
+      'greeting': _i9.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
@@ -269,7 +287,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'stats': _i1.ParameterDescription(
               name: 'stats',
-              type: _i1.getType<_i8.UserStats>(),
+              type: _i1.getType<_i10.UserStats>(),
               nullable: false,
             ),
           },
@@ -283,6 +301,114 @@ class Endpoints extends _i1.EndpointDispatch {
                     params['stats'],
                   ),
         ),
+        'getWeeklyInsights': _i1.MethodConnector(
+          name: 'getWeeklyInsights',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['butler'] as _i4.ButlerEndpoint)
+                  .getWeeklyInsights(session),
+        ),
+      },
+    );
+    connectors['journal'] = _i1.EndpointConnector(
+      name: 'journal',
+      endpoint: endpoints['journal']!,
+      methodConnectors: {
+        'saveEntry': _i1.MethodConnector(
+          name: 'saveEntry',
+          params: {
+            'content': _i1.ParameterDescription(
+              name: 'content',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['journal'] as _i5.JournalEndpoint).saveEntry(
+                    session,
+                    params['content'],
+                  ),
+        ),
+        'getMyEntries': _i1.MethodConnector(
+          name: 'getMyEntries',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['journal'] as _i5.JournalEndpoint)
+                  .getMyEntries(session),
+        ),
+      },
+    );
+    connectors['renewalActivity'] = _i1.EndpointConnector(
+      name: 'renewalActivity',
+      endpoint: endpoints['renewalActivity']!,
+      methodConnectors: {
+        'addActivity': _i1.MethodConnector(
+          name: 'addActivity',
+          params: {
+            'activity': _i1.ParameterDescription(
+              name: 'activity',
+              type: _i1.getType<_i11.RenewalActivity>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['renewalActivity'] as _i6.RenewalActivityEndpoint)
+                      .addActivity(
+                        session,
+                        params['activity'],
+                      ),
+        ),
+        'getTodayActivities': _i1.MethodConnector(
+          name: 'getTodayActivities',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['renewalActivity'] as _i6.RenewalActivityEndpoint)
+                      .getTodayActivities(session),
+        ),
+        'toggleActivityStatus': _i1.MethodConnector(
+          name: 'toggleActivityStatus',
+          params: {
+            'activityId': _i1.ParameterDescription(
+              name: 'activityId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'isCompleted': _i1.ParameterDescription(
+              name: 'isCompleted',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['renewalActivity'] as _i6.RenewalActivityEndpoint)
+                      .toggleActivityStatus(
+                        session,
+                        params['activityId'],
+                        params['isCompleted'],
+                      ),
+        ),
       },
     );
     connectors['sphereLog'] = _i1.EndpointConnector(
@@ -294,7 +420,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'log': _i1.ParameterDescription(
               name: 'log',
-              type: _i1.getType<_i9.SphereLog>(),
+              type: _i1.getType<_i12.SphereLog>(),
               nullable: false,
             ),
           },
@@ -303,7 +429,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['sphereLog'] as _i5.SphereLogEndpoint).logSpheres(
+                  (endpoints['sphereLog'] as _i7.SphereLogEndpoint).logSpheres(
                     session,
                     params['log'],
                   ),
@@ -326,11 +452,30 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['sphereLog'] as _i5.SphereLogEndpoint)
+              ) async => (endpoints['sphereLog'] as _i7.SphereLogEndpoint)
                   .getSphereLogs(
                     session,
                     params['from'],
                     params['to'],
+                  ),
+        ),
+        'getAggregatedStats': _i1.MethodConnector(
+          name: 'getAggregatedStats',
+          params: {
+            'days': _i1.ParameterDescription(
+              name: 'days',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['sphereLog'] as _i7.SphereLogEndpoint)
+                  .getAggregatedStats(
+                    session,
+                    params['days'],
                   ),
         ),
       },
@@ -344,7 +489,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'stats': _i1.ParameterDescription(
               name: 'stats',
-              type: _i1.getType<_i8.UserStats>(),
+              type: _i1.getType<_i10.UserStats>(),
               nullable: false,
             ),
           },
@@ -353,7 +498,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['userstat'] as _i6.UserstatEndpoint).saveStats(
+                  (endpoints['userstat'] as _i8.UserstatEndpoint).saveStats(
                     session,
                     params['stats'],
                   ),
@@ -372,7 +517,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['userstat'] as _i6.UserstatEndpoint).getMyStats(
+                  (endpoints['userstat'] as _i8.UserstatEndpoint).getMyStats(
                     session,
                     params['userInfoId'],
                   ),
@@ -396,17 +541,17 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i7.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i9.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i10.Endpoints()
+    modules['serverpod_auth_idp'] = _i13.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth'] = _i11.Endpoints()..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i12.Endpoints()
+    modules['serverpod_auth'] = _i14.Endpoints()..initializeEndpoints(server);
+    modules['serverpod_auth_core'] = _i15.Endpoints()
       ..initializeEndpoints(server);
   }
 }

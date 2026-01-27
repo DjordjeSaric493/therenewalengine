@@ -47,3 +47,4 @@ app.*.map.json
 
 #i dont want to share my secrets lol 
 /home/djordje/programiranje/flutter apps/therenewalengine/lib/core/secrets.dart
+lib/core/secrets.dart

@@ -10,9 +10,18 @@ jwtRefresh:
   - refreshAccessToken:
 butler:
   - getButlerAdvice:
+  - getWeeklyInsights:
+journal:
+  - saveEntry:
+  - getMyEntries:
+renewalActivity:
+  - addActivity:
+  - getTodayActivities:
+  - toggleActivityStatus:
 sphereLog:
   - logSpheres:
   - getSphereLogs:
+  - getAggregatedStats:
 userstat:
   - saveStats:
   - getMyStats:

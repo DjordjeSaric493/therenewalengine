@@ -18,9 +18,13 @@ import 'dart:async' as _i3;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
 import 'package:the_renewal_engine_server/src/generated/user_stats.dart' as _i5;
-import 'package:the_renewal_engine_server/src/generated/sphere_log.dart' as _i6;
-import 'package:the_renewal_engine_server/src/generated/greetings/greeting.dart'
+import 'package:the_renewal_engine_server/src/generated/journal_entry.dart'
+    as _i6;
+import 'package:the_renewal_engine_server/src/generated/renewal_activity.dart'
     as _i7;
+import 'package:the_renewal_engine_server/src/generated/sphere_log.dart' as _i8;
+import 'package:the_renewal_engine_server/src/generated/greetings/greeting.dart'
+    as _i9;
 import 'package:the_renewal_engine_server/src/generated/protocol.dart';
 import 'package:the_renewal_engine_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -134,6 +138,10 @@ class TestEndpoints {
 
   late final _ButlerEndpoint butler;
 
+  late final _JournalEndpoint journal;
+
+  late final _RenewalActivityEndpoint renewalActivity;
+
   late final _SphereLogEndpoint sphereLog;
 
   late final _UserstatEndpoint userstat;
@@ -157,6 +165,14 @@ class _InternalTestEndpoints extends TestEndpoints
       serializationManager,
     );
     butler = _ButlerEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    journal = _JournalEndpoint(
+      endpoints,
+      serializationManager,
+    );
+    renewalActivity = _RenewalActivityEndpoint(
       endpoints,
       serializationManager,
     );
@@ -505,6 +521,215 @@ class _ButlerEndpoint {
       }
     });
   }
+
+  _i3.Future<String> getWeeklyInsights(
+    _i1.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'butler',
+            method: 'getWeeklyInsights',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'butler',
+          methodName: 'getWeeklyInsights',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _JournalEndpoint {
+  _JournalEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<void> saveEntry(
+    _i1.TestSessionBuilder sessionBuilder,
+    String content,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'journal',
+            method: 'saveEntry',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'journal',
+          methodName: 'saveEntry',
+          parameters: _i1.testObjectToJson({'content': content}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i6.JournalEntry>> getMyEntries(
+    _i1.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'journal',
+            method: 'getMyEntries',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'journal',
+          methodName: 'getMyEntries',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i6.JournalEntry>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
+class _RenewalActivityEndpoint {
+  _RenewalActivityEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<void> addActivity(
+    _i1.TestSessionBuilder sessionBuilder,
+    _i7.RenewalActivity activity,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'renewalActivity',
+            method: 'addActivity',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'renewalActivity',
+          methodName: 'addActivity',
+          parameters: _i1.testObjectToJson({'activity': activity}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i7.RenewalActivity>> getTodayActivities(
+    _i1.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'renewalActivity',
+            method: 'getTodayActivities',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'renewalActivity',
+          methodName: 'getTodayActivities',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i7.RenewalActivity>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<void> toggleActivityStatus(
+    _i1.TestSessionBuilder sessionBuilder,
+    int activityId,
+    bool isCompleted,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'renewalActivity',
+            method: 'toggleActivityStatus',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'renewalActivity',
+          methodName: 'toggleActivityStatus',
+          parameters: _i1.testObjectToJson({
+            'activityId': activityId,
+            'isCompleted': isCompleted,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<void>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 }
 
 class _SphereLogEndpoint {
@@ -519,7 +744,7 @@ class _SphereLogEndpoint {
 
   _i3.Future<void> logSpheres(
     _i1.TestSessionBuilder sessionBuilder,
-    _i6.SphereLog log,
+    _i8.SphereLog log,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -548,7 +773,7 @@ class _SphereLogEndpoint {
     });
   }
 
-  _i3.Future<List<_i6.SphereLog>> getSphereLogs(
+  _i3.Future<List<_i8.SphereLog>> getSphereLogs(
     _i1.TestSessionBuilder sessionBuilder,
     DateTime from,
     DateTime to,
@@ -575,7 +800,38 @@ class _SphereLogEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i6.SphereLog>>);
+                as _i3.Future<List<_i8.SphereLog>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i5.UserStats?> getAggregatedStats(
+    _i1.TestSessionBuilder sessionBuilder,
+    int days,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'sphereLog',
+            method: 'getAggregatedStats',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'sphereLog',
+          methodName: 'getAggregatedStats',
+          parameters: _i1.testObjectToJson({'days': days}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i5.UserStats?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -667,7 +923,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i7.Greeting> hello(
+  _i3.Future<_i9.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -690,7 +946,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i7.Greeting>);
+                as _i3.Future<_i9.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

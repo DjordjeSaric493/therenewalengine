@@ -16,12 +16,16 @@ import 'journal_entry.dart' as _i3;
 import 'renewal_activity.dart' as _i4;
 import 'sphere_log.dart' as _i5;
 import 'user_stats.dart' as _i6;
-import 'package:the_renewal_engine_client/src/protocol/sphere_log.dart' as _i7;
-import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
+import 'package:the_renewal_engine_client/src/protocol/journal_entry.dart'
+    as _i7;
+import 'package:the_renewal_engine_client/src/protocol/renewal_activity.dart'
     as _i8;
-import 'package:serverpod_auth_client/serverpod_auth_client.dart' as _i9;
-import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+import 'package:the_renewal_engine_client/src/protocol/sphere_log.dart' as _i9;
+import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _i10;
+import 'package:serverpod_auth_client/serverpod_auth_client.dart' as _i11;
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _i12;
 export 'greetings/greeting.dart';
 export 'journal_entry.dart';
 export 'renewal_activity.dart';
@@ -93,18 +97,30 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i1.getType<_i6.UserStats?>()) {
       return (data != null ? _i6.UserStats.fromJson(data) : null) as T;
     }
-    if (t == List<_i7.SphereLog>) {
-      return (data as List).map((e) => deserialize<_i7.SphereLog>(e)).toList()
+    if (t == List<_i7.JournalEntry>) {
+      return (data as List)
+              .map((e) => deserialize<_i7.JournalEntry>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i8.RenewalActivity>) {
+      return (data as List)
+              .map((e) => deserialize<_i8.RenewalActivity>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i9.SphereLog>) {
+      return (data as List).map((e) => deserialize<_i9.SphereLog>(e)).toList()
           as T;
     }
     try {
-      return _i8.Protocol().deserialize<T>(data, t);
-    } on _i1.DeserializationTypeNotFoundException catch (_) {}
-    try {
-      return _i9.Protocol().deserialize<T>(data, t);
-    } on _i1.DeserializationTypeNotFoundException catch (_) {}
-    try {
       return _i10.Protocol().deserialize<T>(data, t);
+    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    try {
+      return _i11.Protocol().deserialize<T>(data, t);
+    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    try {
+      return _i12.Protocol().deserialize<T>(data, t);
     } on _i1.DeserializationTypeNotFoundException catch (_) {}
     return super.deserialize<T>(data, t);
   }
@@ -144,15 +160,15 @@ class Protocol extends _i1.SerializationManager {
       case _i6.UserStats():
         return 'UserStats';
     }
-    className = _i8.Protocol().getClassNameForObject(data);
+    className = _i10.Protocol().getClassNameForObject(data);
     if (className != null) {
       return 'serverpod_auth_idp.$className';
     }
-    className = _i9.Protocol().getClassNameForObject(data);
+    className = _i11.Protocol().getClassNameForObject(data);
     if (className != null) {
       return 'serverpod_auth.$className';
     }
-    className = _i10.Protocol().getClassNameForObject(data);
+    className = _i12.Protocol().getClassNameForObject(data);
     if (className != null) {
       return 'serverpod_auth_core.$className';
     }
@@ -182,15 +198,15 @@ class Protocol extends _i1.SerializationManager {
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       data['className'] = dataClassName.substring(19);
-      return _i8.Protocol().deserializeByClassName(data);
+      return _i10.Protocol().deserializeByClassName(data);
     }
     if (dataClassName.startsWith('serverpod_auth.')) {
       data['className'] = dataClassName.substring(15);
-      return _i9.Protocol().deserializeByClassName(data);
+      return _i11.Protocol().deserializeByClassName(data);
     }
     if (dataClassName.startsWith('serverpod_auth_core.')) {
       data['className'] = dataClassName.substring(20);
-      return _i10.Protocol().deserializeByClassName(data);
+      return _i12.Protocol().deserializeByClassName(data);
     }
     return super.deserializeByClassName(data);
   }

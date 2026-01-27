@@ -21,6 +21,8 @@ abstract class RenewalActivity implements _i1.SerializableModel {
     required this.description,
     required this.impact,
     required this.timestamp,
+    required this.isCompleted,
+    this.scheduledFor,
   });
 
   factory RenewalActivity({
@@ -31,6 +33,8 @@ abstract class RenewalActivity implements _i1.SerializableModel {
     required String description,
     required double impact,
     required DateTime timestamp,
+    required bool isCompleted,
+    DateTime? scheduledFor,
   }) = _RenewalActivityImpl;
 
   factory RenewalActivity.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -44,6 +48,12 @@ abstract class RenewalActivity implements _i1.SerializableModel {
       timestamp: _i1.DateTimeJsonExtension.fromJson(
         jsonSerialization['timestamp'],
       ),
+      isCompleted: jsonSerialization['isCompleted'] as bool,
+      scheduledFor: jsonSerialization['scheduledFor'] == null
+          ? null
+          : _i1.DateTimeJsonExtension.fromJson(
+              jsonSerialization['scheduledFor'],
+            ),
     );
   }
 
@@ -64,6 +74,10 @@ abstract class RenewalActivity implements _i1.SerializableModel {
 
   DateTime timestamp;
 
+  bool isCompleted;
+
+  DateTime? scheduledFor;
+
   /// Returns a shallow copy of this [RenewalActivity]
   /// with some or all fields replaced by the given arguments.
   @_i1.useResult
@@ -75,6 +89,8 @@ abstract class RenewalActivity implements _i1.SerializableModel {
     String? description,
     double? impact,
     DateTime? timestamp,
+    bool? isCompleted,
+    DateTime? scheduledFor,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -87,6 +103,8 @@ abstract class RenewalActivity implements _i1.SerializableModel {
       'description': description,
       'impact': impact,
       'timestamp': timestamp.toJson(),
+      'isCompleted': isCompleted,
+      if (scheduledFor != null) 'scheduledFor': scheduledFor?.toJson(),
     };
   }
 
@@ -107,6 +125,8 @@ class _RenewalActivityImpl extends RenewalActivity {
     required String description,
     required double impact,
     required DateTime timestamp,
+    required bool isCompleted,
+    DateTime? scheduledFor,
   }) : super._(
          id: id,
          userInfoId: userInfoId,
@@ -115,6 +135,8 @@ class _RenewalActivityImpl extends RenewalActivity {
          description: description,
          impact: impact,
          timestamp: timestamp,
+         isCompleted: isCompleted,
+         scheduledFor: scheduledFor,
        );
 
   /// Returns a shallow copy of this [RenewalActivity]
@@ -129,6 +151,8 @@ class _RenewalActivityImpl extends RenewalActivity {
     String? description,
     double? impact,
     DateTime? timestamp,
+    bool? isCompleted,
+    Object? scheduledFor = _Undefined,
   }) {
     return RenewalActivity(
       id: id is int? ? id : this.id,
@@ -138,6 +162,10 @@ class _RenewalActivityImpl extends RenewalActivity {
       description: description ?? this.description,
       impact: impact ?? this.impact,
       timestamp: timestamp ?? this.timestamp,
+      isCompleted: isCompleted ?? this.isCompleted,
+      scheduledFor: scheduledFor is DateTime?
+          ? scheduledFor
+          : this.scheduledFor,
     );
   }
 }

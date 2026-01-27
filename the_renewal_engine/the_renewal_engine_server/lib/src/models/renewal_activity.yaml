@@ -7,3 +7,5 @@ fields:
   description: String
   impact: double
   timestamp: DateTime
+  isCompleted: bool
+  scheduledFor: DateTime?

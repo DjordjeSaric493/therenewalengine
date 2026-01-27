@@ -22,6 +22,8 @@ abstract class RenewalActivity
     required this.description,
     required this.impact,
     required this.timestamp,
+    required this.isCompleted,
+    this.scheduledFor,
   });
 
   factory RenewalActivity({
@@ -32,6 +34,8 @@ abstract class RenewalActivity
     required String description,
     required double impact,
     required DateTime timestamp,
+    required bool isCompleted,
+    DateTime? scheduledFor,
   }) = _RenewalActivityImpl;
 
   factory RenewalActivity.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -45,6 +49,12 @@ abstract class RenewalActivity
       timestamp: _i1.DateTimeJsonExtension.fromJson(
         jsonSerialization['timestamp'],
       ),
+      isCompleted: jsonSerialization['isCompleted'] as bool,
+      scheduledFor: jsonSerialization['scheduledFor'] == null
+          ? null
+          : _i1.DateTimeJsonExtension.fromJson(
+              jsonSerialization['scheduledFor'],
+            ),
     );
   }
 
@@ -67,6 +77,10 @@ abstract class RenewalActivity
 
   DateTime timestamp;
 
+  bool isCompleted;
+
+  DateTime? scheduledFor;
+
   @override
   _i1.Table<int?> get table => t;
 
@@ -81,6 +95,8 @@ abstract class RenewalActivity
     String? description,
     double? impact,
     DateTime? timestamp,
+    bool? isCompleted,
+    DateTime? scheduledFor,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -93,6 +109,8 @@ abstract class RenewalActivity
       'description': description,
       'impact': impact,
       'timestamp': timestamp.toJson(),
+      'isCompleted': isCompleted,
+      if (scheduledFor != null) 'scheduledFor': scheduledFor?.toJson(),
     };
   }
 
@@ -107,6 +125,8 @@ abstract class RenewalActivity
       'description': description,
       'impact': impact,
       'timestamp': timestamp.toJson(),
+      'isCompleted': isCompleted,
+      if (scheduledFor != null) 'scheduledFor': scheduledFor?.toJson(),
     };
   }
 
@@ -151,6 +171,8 @@ class _RenewalActivityImpl extends RenewalActivity {
     required String description,
     required double impact,
     required DateTime timestamp,
+    required bool isCompleted,
+    DateTime? scheduledFor,
   }) : super._(
          id: id,
          userInfoId: userInfoId,
@@ -159,6 +181,8 @@ class _RenewalActivityImpl extends RenewalActivity {
          description: description,
          impact: impact,
          timestamp: timestamp,
+         isCompleted: isCompleted,
+         scheduledFor: scheduledFor,
        );
 
   /// Returns a shallow copy of this [RenewalActivity]
@@ -173,6 +197,8 @@ class _RenewalActivityImpl extends RenewalActivity {
     String? description,
     double? impact,
     DateTime? timestamp,
+    bool? isCompleted,
+    Object? scheduledFor = _Undefined,
   }) {
     return RenewalActivity(
       id: id is int? ? id : this.id,
@@ -182,6 +208,10 @@ class _RenewalActivityImpl extends RenewalActivity {
       description: description ?? this.description,
       impact: impact ?? this.impact,
       timestamp: timestamp ?? this.timestamp,
+      isCompleted: isCompleted ?? this.isCompleted,
+      scheduledFor: scheduledFor is DateTime?
+          ? scheduledFor
+          : this.scheduledFor,
     );
   }
 }
@@ -219,6 +249,17 @@ class RenewalActivityUpdateTable extends _i1.UpdateTable<RenewalActivityTable> {
         table.timestamp,
         value,
       );
+
+  _i1.ColumnValue<bool, bool> isCompleted(bool value) => _i1.ColumnValue(
+    table.isCompleted,
+    value,
+  );
+
+  _i1.ColumnValue<DateTime, DateTime> scheduledFor(DateTime? value) =>
+      _i1.ColumnValue(
+        table.scheduledFor,
+        value,
+      );
 }
 
 class RenewalActivityTable extends _i1.Table<int?> {
@@ -249,6 +290,14 @@ class RenewalActivityTable extends _i1.Table<int?> {
       'timestamp',
       this,
     );
+    isCompleted = _i1.ColumnBool(
+      'isCompleted',
+      this,
+    );
+    scheduledFor = _i1.ColumnDateTime(
+      'scheduledFor',
+      this,
+    );
   }
 
   late final RenewalActivityUpdateTable updateTable;
@@ -265,6 +314,10 @@ class RenewalActivityTable extends _i1.Table<int?> {
 
   late final _i1.ColumnDateTime timestamp;
 
+  late final _i1.ColumnBool isCompleted;
+
+  late final _i1.ColumnDateTime scheduledFor;
+
   @override
   List<_i1.Column> get columns => [
     id,
@@ -274,6 +327,8 @@ class RenewalActivityTable extends _i1.Table<int?> {
     description,
     impact,
     timestamp,
+    isCompleted,
+    scheduledFor,
   ];
 }
 
